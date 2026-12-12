@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>If You Don't Understand DEBT, You Don't Understand MONEY</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for crisp numbers/timestamps -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: {
+              950: '#040914',
+              900: '#071126',
+              850: '#0b1936',
+              800: '#102347',
+            },
+            sapphire: {
+              700: '#1a3a6c',
+              600: '#245194',
+              500: '#38bdf8',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Deep Dark Blue Gradient Theme & Glassmorphism */
+    body {
+      background: radial-gradient(circle at 15% 10%, #102a56 0%, #07132a 42%, #030814 100%);
+      background-attachment: fixed;
+      color: #e6f0ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient subtle glowing orbs */
+    .ambient-glow-1 {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(16, 35, 71, 0) 70%);
+    }
+    .ambient-glow-2 {
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, rgba(16, 35, 71, 0) 70%);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 35, 71, 0.58) 0%, rgba(7, 17, 38, 0.76) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      box-shadow: 0 12px 36px -8px rgba(2, 6, 18, 0.65);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(19, 41, 82, 0.52) 0%, rgba(8, 19, 41, 0.72) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 197, 255, 0.12);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      box-shadow: 0 18px 42px -12px rgba(2, 8, 24, 0.8), 0 0 24px -6px rgba(56, 189, 248, 0.12);
+    }
+
+    /* Dynamic Readable Typography Scaling */
+    .prose-reader {
+      max-width: 68ch;
+      line-height: 1.78;
+      color: #d6e4fa;
+      transition: font-size 0.2s ease;
+    }
+
+    body[data-font-scale="standard"] .prose-reader {
+      font-size: 1.05rem;
+    }
+    body[data-font-scale="large"] .prose-reader {
+      font-size: 1.18rem;
+    }
+    body[data-font-scale="xlarge"] .prose-reader {
+      font-size: 1.32rem;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    /* Sidebar Active Link Indicator */
+    .toc-link {
+      transition: all 0.2s ease;
+      border-left: 2px solid transparent;
+    }
+    .toc-link.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-left-color: #38bdf8;
+      color: #ffffff;
+    }
+    .toc-link.active .toc-num {
+      color: #fbbf24;
+    }
+
+    /* Timestamp Pill */
+    .ts-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.2s ease;
+      vertical-align: middle;
+      text-decoration: none;
+    }
+    .ts-pill:hover {
+      background: rgba(56, 189, 248, 0.26);
+      color: #ffffff;
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    /* Highlighted Search Match */
+    mark.search-hl {
+      background: rgba(251, 191, 36, 0.32);
+      color: #fef08a;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body data-font-scale="standard" class="antialiased selection:bg-sky-400/30 selection:text-white">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 z-50 bg-slate-950/80 backdrop-blur-sm">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-sky-400 via-blue-400 to-amber-400 transition-all duration-100 ease-out"></div>
+  </div>
+
+  <!-- Decorative Ambient Background Glows -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="ambient-glow-1 absolute -top-32 -left-24 w-[650px] h-[650px] rounded-full"></div>
+    <div class="ambient-glow-2 absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="sticky top-1.5 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3">
+    <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Mobile TOC Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-toc-btn" type="button" aria-label="Toggle Table of Contents" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-sm font-medium transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span>Chapters</span>
+        </button>
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 group-hover:scale-105 transition">
+            $
+          </span>
+          <span class="font-semibold text-sm sm:text-base tracking-tight text-slate-100 hidden sm:inline">
+            Monetary Mechanics <span class="text-sky-400 font-normal">Briefing</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Controls: Font Size Switcher & Source Link -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Font Size Toggle Group -->
+        <div class="inline-flex items-center bg-slate-950/70 p-1 rounded-xl border border-slate-700/60" role="group" aria-label="Reading Font Size">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 px-2 hidden md:inline">Text</span>
+          <button type="button" data-size="standard" class="font-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/30 transition">
+            A
+          </button>
+          <button type="button" data-size="large" class="font-btn px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition">
+            A+
+          </button>
+          <button type="button" data-size="xlarge" class="font-btn px-2.5 py-1 rounded-lg text-base font-semibold text-slate-400 hover:text-white transition">
+            A++
+          </button>
+        </div>
+
+        <!-- Watch Source Video CTA -->
+        <a href="https://www.youtube.com/watch?v=10xNiwST4qo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>Watch Source Video</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Collapsible Drawer for Table of Contents -->
+  <div id="mobile-toc-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-toc-backdrop" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <aside class="relative w-80 max-w-[85vw] h-full bg-[#071329] border-r border-sky-400/20 p-5 flex flex-col z-10 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <span class="text-sm font-bold uppercase tracking-wider text-sky-300">13 Chapters</span>
+        <button id="close-mobile-toc" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-toc-list" class="mt-4 space-y-1"></div>
+    </aside>
+  </div>
+
+  <!-- Main Container -->
+  <main id="top" class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-24">
+
+    <!-- Hero Section -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 mb-10 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-sky-400/10 via-transparent to-transparent rounded-bl-full pointer-events-none"></div>
+
+      <div class="max-w-4xl">
+        <!-- Category & Metadata Pills -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-sky-400/15 text-sky-300 border border-sky-400/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            Business &amp; Finance • Interactive Deep Dive
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-400/10 text-amber-300 border border-amber-400/25">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+            ~7 Min Read • 16:30 Video Breakdown
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700">
+            13 Core Concepts
+          </span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-5">
+          If You Don't Understand <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-cyan-200">DEBT</span>, You Don't Understand <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">MONEY</span>
+        </h1>
+
+        <!-- Lead Summary -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-3xl mb-7">
+          Modern money is not sitting in physical vaults waiting to be lent out—it is created the moment commercial banks issue loans through double-entry bookkeeping. Explore how credit is born, constrained, allocated, and destroyed across our economy.
+        </p>
+
+        <!-- Key Takeaways Quick Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+          <div class="rounded-2xl bg-slate-950/55 border border-sky-400/15 p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1">01 • Creation</div>
+            <div class="text-sm font-medium text-slate-200">Loans create new bank deposits simultaneously as assets &amp; liabilities.</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/55 border border-amber-400/15 p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1">02 • Allocation</div>
+            <div class="text-sm font-medium text-slate-200">Where credit flows—productive business vs. housing—shapes economic outcomes.</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/55 border border-emerald-400/15 p-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">03 • Reality</div>
+            <div class="text-sm font-medium text-slate-200">Banks create money via accounting entries, but only real production builds wealth.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Layout: Sticky TOC Sidebar + Main Article & Simulator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Sticky Sidebar (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24">
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3 px-2">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-sky-300">Chapter Navigator</h2>
+            <span id="read-percent-badge" class="text-xs font-mono text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-md">0%</span>
+          </div>
+
+          <!-- Instant Keyword Filter -->
+          <div class="relative mb-3">
+            <input id="topic-search" type="text" placeholder="Filter topics or keywords..." class="w-full bg-slate-950/75 text-sm text-slate-100 placeholder-slate-400 rounded-xl pl-9 pr-8 py-2 border border-slate-700/70 focus:outline-none focus:border-sky-400 transition" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+            </svg>
+            <button id="clear-search" type="button" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-white text-xs px-1">✕</button>
+          </div>
+
+          <!-- TOC Links Container -->
+          <nav id="desktop-toc-list" aria-label="Table of Contents" class="space-y-1 max-h-[62vh] overflow-y-auto pr-1"></nav>
+        </div>
+      </aside>
+
+      <!-- Right Column: Interactive Simulator + 13 Readable Chapters -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-8">
+
+        <!-- INTERACTIVE VISUAL CONCEPT EXPLAINER WIDGET -->
+        <section id="interactive-lab" class="glass-panel rounded-3xl p-6 sm:p-8 border border-sky-400/25 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-700/60">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-widest text-amber-300">Interactive Concept Lab</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Bank Balance Sheet &amp; Credit Allocation Simulator</h2>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="inline-flex rounded-xl bg-slate-950/80 p-1 border border-slate-700/70">
+              <button type="button" id="tab-balance-sheet" class="sim-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/30 transition">
+                1. Loan Creation Ledger
+              </button>
+              <button type="button" id="tab-credit-allocation" class="sim-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+                2. Credit Destination Impact
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 1: Bank Loan Double-Entry Bookkeeping & Lifecycle -->
+          <div id="panel-balance-sheet" class="pt-6 space-y-6">
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Test how a commercial bank creates and destroys money through <strong class="text-white">double-entry bookkeeping</strong>. Adjust the loan principal and interest rate, then step through the lifecycle of a loan:
+            </p>
+
+            <!-- Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950/55 p-4 rounded-2xl border border-slate-800">
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-400">Loan Principal Amount</span>
+                  <span id="sim-principal-label" class="font-mono text-sky-300 font-semibold">$100,000</span>
+                </div>
+                <input id="sim-principal" type="range" min="20000" max="500000" step="10000" value="100000" class="w-full accent-sky-400 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <span class="text-slate-400">Annual Interest Payment</span>
+                  <span id="sim-interest-label" class="font-mono text-amber-300 font-semibold">$5,000 (5.0%)</span>
+                </div>
+                <input id="sim-interest-rate" type="range" min="1" max="12" step="0.5" value="5" class="w-full accent-amber-400 cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Action Lifecycle Buttons -->
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-stage="before" class="stage-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-sky-400/50 transition">
+                Step 1: Before Loan
+              </button>
+              <button type="button" data-stage="approved" class="stage-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/50 shadow-md shadow-sky-500/10 transition">
+                Step 2: Loan Approved (Money Created)
+              </button>
+              <button type="button" data-stage="repaid" class="stage-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition">
+                Step 3: Principal &amp; Interest Repaid
+              </button>
+            </div>
+
+            <!-- Double-Entry Ledger Visualization -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Bank Assets -->
+              <div class="rounded-2xl bg-slate-950/70 border border-sky-400/25 p-5">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                  <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Commercial Bank Assets</span>
+                  <span id="ledger-asset-total" class="font-mono text-base font-bold text-white">$100,000</span>
+                </div>
+                <div id="ledger-asset-detail" class="space-y-2 text-sm text-slate-300">
+                  <div class="flex justify-between items-center p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/20">
+                    <span>Borrower's Loan Contract (Promise to Repay)</span>
+                    <span class="font-mono font-semibold text-sky-300">+$100,000</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bank Liabilities & Equity -->
+              <div class="rounded-2xl bg-slate-950/70 border border-amber-400/25 p-5">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Bank Liabilities &amp; Revenue</span>
+                  <span id="ledger-liab-total" class="font-mono text-base font-bold text-white">$100,000</span>
+                </div>
+                <div id="ledger-liab-detail" class="space-y-2 text-sm text-slate-300">
+                  <div class="flex justify-between items-center p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+                    <span>New Deposit Account (Spendable Money)</span>
+                    <span class="font-mono font-semibold text-emerald-300">+$100,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Explanation Callout -->
+            <div id="ledger-explanation" class="rounded-2xl bg-gradient-to-r from-sky-950/80 to-slate-900/90 border border-sky-400/25 p-4 text-sm text-slate-200 leading-relaxed">
+              <strong class="text-sky-300">Money Supply Expanded (+$100,000):</strong> The bank did not take cash from another saver's vault. It typed two matching entries: a new loan asset owed by the borrower and a brand-new deposit balance ready to be spent in the economy.
+            </div>
+          </div>
+
+          <!-- PANEL 2: Richard Werner Credit Allocation Comparison -->
+          <div id="panel-credit-allocation" class="hidden pt-6 space-y-6">
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Economist <strong class="text-white">Richard Werner</strong> highlights that <em>where</em> newly created bank credit goes is just as crucial as the total volume created. Compare the two primary destinations:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Scenario A: Productive Business Credit -->
+              <button type="button" id="alloc-btn-business" class="alloc-card text-left rounded-2xl p-5 bg-emerald-950/30 border-2 border-emerald-400/50 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono uppercase tracking-wider text-emerald-300 bg-emerald-400/15 px-2.5 py-1 rounded-full">Path A • Productive</span>
+                  <span class="text-emerald-300 text-xs font-semibold">Active View</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">Business &amp; Productive Investment</h3>
+                <p class="text-xs sm:text-sm text-slate-300">Loans used to build factories, fund R&amp;D, upgrade technology, and expand real output.</p>
+              </button>
+
+              <!-- Scenario B: Existing Asset / Housing Credit -->
+              <button type="button" id="alloc-btn-housing" class="alloc-card text-left rounded-2xl p-5 bg-slate-950/60 border border-slate-700/80 hover:border-amber-400/40 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded-full">Path B • Asset-Focused</span>
+                  <span class="text-slate-400 text-xs">Click to Compare</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">Existing Assets &amp; Housing Mortgages</h3>
+                <p class="text-xs sm:text-sm text-slate-300">Loans used to bid on pre-existing real estate or financial assets where supply is static.</p>
+              </button>
+            </div>
+
+            <!-- Comparison Output Box -->
+            <div id="alloc-outcome-box" class="rounded-2xl bg-slate-950/75 border border-emerald-400/30 p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 id="alloc-title" class="text-base sm:text-lg font-bold text-emerald-300">Outcome: Expands Economic Capacity &amp; Real Wealth</h4>
+                <span id="alloc-tag" class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-200">GDP &amp; Output Growth</span>
+              </div>
+              <p id="alloc-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                When banks extend credit to businesses for new equipment, infrastructure, and innovation, the newly created deposit money is matched by new goods and services. Productivity rises without simply inflating existing asset prices.
+              </p>
+              <div class="grid grid-cols-3 gap-3 pt-2 text-center">
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="text-[11px] text-slate-400 uppercase">New Output</div>
+                  <div id="metric-output" class="text-sm sm:text-base font-bold text-emerald-300 mt-0.5">High ↑</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="text-[11px] text-slate-400 uppercase">Asset Inflation</div>
+                  <div id="metric-inflation" class="text-sm sm:text-base font-bold text-sky-300 mt-0.5">Low / Balanced</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="text-[11px] text-slate-400 uppercase">Debt Sustainability</div>
+                  <div id="metric-debt" class="text-sm sm:text-base font-bold text-emerald-300 mt-0.5">Self-Funding</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Empty State Notice -->
+        <div id="search-empty" class="hidden glass-card rounded-2xl p-8 text-center">
+          <p class="text-slate-300 text-base">No chapters matched your filter keyword. Try another term like <span class="text-sky-300 font-mono">deposit</span>, <span class="text-sky-300 font-mono">housing</span>, <span class="text-sky-300 font-mono">2008</span>, or <span class="text-sky-300 font-mono">wealth</span>.</p>
+        </div>
+
+        <!-- ALL 13 CHAPTER CARDS -->
+        <div id="chapters-container" class="space-y-7">
+
+          <!-- Chapter 01 -->
+          <article id="chapter-01" data-chapter-num="01" data-title="The Mechanics of Bank Lending" data-time="00:00:00" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 01</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=0s" target="_blank" rel="noopener noreferrer" class="ts-pill" title="Watch section on YouTube">
+                <span>▶ 00:00:00</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">The Mechanics of Bank Lending</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Contrary to popular belief, commercial banks do not act as simple intermediaries that collect physical cash from savers, store it in a vault, and hand those exact bills to borrowers. When a bank approves a loan, it creates a brand-new <strong class="text-white">deposit account</strong> in the borrower's name rather than transferring existing cash from a vault or another customer <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=16s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:00:16</a>.
+              </p>
+              <p>
+                Through this everyday lending mechanism, commercial banks actively generate a significant portion of all the money circulating in modern economies <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=51s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:00:51</a>.
+              </p>
+              <div class="rounded-2xl bg-slate-950/60 border border-sky-400/20 p-5 my-4">
+                <div class="text-xs font-mono uppercase tracking-wider text-sky-300 mb-2">Core Accounting Principle</div>
+                <p class="text-slate-200 m-0">
+                  Modern banking operates on <strong class="text-white">double-entry bookkeeping</strong>: at the exact moment a loan is issued, the bank simultaneously records a <span class="text-sky-300 font-semibold">new asset</span> (the borrower's legal promise to repay) and a matching <span class="text-amber-300 font-semibold">new liability</span> (the spendable deposit balance owed to the borrower) <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=148s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:02:28</a>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 02 -->
+          <article id="chapter-02" data-chapter-num="02" data-title="Categorizing Money" data-time="00:01:14" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 02</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=74s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:01:14</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Categorizing Money</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                To understand how the financial system works, money can be divided into <strong class="text-white">three distinct types</strong> <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=83s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:01:23</a>:
+              </p>
+              <ul class="space-y-3 pl-1">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Physical Cash:</strong> Paper banknotes and metal coins held by the public.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Central Bank Reserves:</strong> Electronic balances held by commercial banks at the central bank, used strictly for interbank settlements.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                  <span><strong class="text-white">Commercial Bank Money:</strong> Digital balances in everyday checking and savings accounts, which constitute the vast majority of money used in modern economies <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=108s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:01:48</a>.</span>
+                </li>
+              </ul>
+              <p>
+                Authoritative central bank publications—most notably the <strong class="text-sky-300">Bank of England’s landmark 2014 report</strong>—explicitly confirm that commercial banks create these deposit accounts at the exact moment they issue loans <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=121s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:02:01</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 03 -->
+          <article id="chapter-03" data-chapter-num="03" data-title="Constraints on Money Creation" data-time="00:03:03" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 03</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=183s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:03:03</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Constraints on Money Creation</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Although banks create deposits by making loans, they cannot create unlimited money out of thin air. Every commercial bank faces strict financial, operational, and regulatory constraints <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=188s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:03:08</a>:
+              </p>
+              <ul class="space-y-3 pl-1">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Risk &amp; Capital Buffers:</strong> Banks must manage credit risk and maintain sufficient capital reserves to absorb potential loan defaults and losses.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Interbank Market Liquidity:</strong> If a bank issues too many loans and borrowers transfer those newly created deposits to accounts at rival institutions, the lending bank must hold enough funding and central bank money to settle those outflows <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=222s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:03:42</a>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Profitability &amp; Regulation:</strong> Banks must price loans profitably while complying with statutory capital and liquidity mandates <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=197s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:03:17</a>.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Chapter 04 -->
+          <article id="chapter-04" data-chapter-num="04" data-title="The Lifecycle of Deposits and Interest" data-time="00:04:16" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 04</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=256s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:04:16</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">The Lifecycle of Deposits and Interest</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Just as issuing a loan creates deposit money, repaying a loan reverses the accounting entry. When a borrower pays back the <strong class="text-white">principal</strong> of a loan, the associated deposit money is effectively destroyed—allowing the banking system to continuously expand or contract the total money supply <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=266s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:04:26</a>.
+              </p>
+              <p>
+                <strong class="text-amber-300">Interest payments</strong> behave differently: they do not disappear like the principal. Instead, interest flows into the bank as revenue used to cover operating expenses, salaries, taxes, and credit losses, with the remainder contributing to bank profit <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=304s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:05:04</a>.
+              </p>
+              <p>
+                During financial crises, this cycle slows down sharply: banks grow cautious, tighten lending standards, and household or business demand for new loans drops—causing money creation to stall or contract <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=292s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:04:52</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 05 -->
+          <article id="chapter-05" data-chapter-num="05" data-title="Economic Impact of Credit Allocation" data-time="00:05:38" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 05</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=338s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:05:38</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Economic Impact of Credit Allocation</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                The broader economic effect of newly created money depends heavily on <strong class="text-white">how the loan is used</strong>—specifically whether it finances the purchase of pre-existing assets (such as real estate) or supports the creation of new productive capacity through business investment <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=350s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:05:50</a>.
+              </p>
+              <p>
+                Research by economist <strong class="text-sky-300">Richard Werner</strong> demonstrates that the <em>destination</em> of bank credit is just as significant as the total volume of credit created <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=408s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:06:48</a>. While both property lending and business lending offer distinct benefits, they shape wages, inflation, and long-term growth in fundamentally different ways <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=391s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:06:31</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 06 -->
+          <article id="chapter-06" data-chapter-num="06" data-title="The Housing Market" data-time="00:07:01" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 06</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=421s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:07:01</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">The Housing Market</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Mortgage lending acts as one of the most powerful drivers of residential property prices. Because banks generate brand-new deposit money whenever they approve mortgages, buyers gain expanded purchasing power to bid higher prices <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=453s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:07:33</a>.
+              </p>
+              <p>
+                When the physical supply of housing remains relatively static while borrowing capacity surges, heightened competition among buyers channels that newly created credit directly into rising property valuations <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=492s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:08:12</a>.
+              </p>
+              <p>
+                For this reason, central banks—such as the <strong class="text-sky-300">Reserve Bank of Australia</strong>—monitor housing credit growth closely, recognizing that rapid mortgage expansion carries major macroeconomic consequences well beyond the banking sector <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=542s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:09:02</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 07 -->
+          <article id="chapter-07" data-chapter-num="07" data-title="Interest Rates" data-time="00:09:38" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 07</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=578s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:09:38</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Interest Rates</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Central banks steer the broader economy primarily by setting policy <strong class="text-white">interest rates</strong>, which anchor the cost of borrowing for commercial banks and, in turn, for households and businesses <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=593s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:09:53</a>.
+              </p>
+              <p>
+                Raising interest rates increases the cost of servicing debt, which tends to weaken demand for new loans and slow the creation of deposit money <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=608s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:10:08</a>. Conversely, lowering rates encourages borrowing and investment—though actual credit growth still depends on commercial bank lending standards and willing borrowers <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=632s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:10:32</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 08 -->
+          <article id="chapter-08" data-chapter-num="08" data-title="Capital and the Crisis" data-time="00:10:52" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 08</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=652s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:10:52</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Capital and the Crisis</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Financial regulators require commercial banks to maintain strict capital ratios and market liquidity buffers so they can absorb unexpected losses and fulfill customer payment obligations <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=657s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:10:57</a>.
+              </p>
+              <p>
+                The <strong class="text-amber-300">2008 financial crisis</strong> vividly demonstrated the systemic dangers of unchecked, aggressive lending: as risky mortgage-backed assets collapsed in value, severe instability and bank failures rippled across the global economy <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=704s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:11:44</a>.
+              </p>
+              <p>
+                Prudential regulations exist to safeguard the wider financial ecosystem, because major bank failures threaten everyday deposit accounts, disrupt business payrolls and operations, and erode public confidence <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=689s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:11:29</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 09 -->
+          <article id="chapter-09" data-chapter-num="09" data-title="Governments and QE" data-time="00:12:47" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 09</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=767s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:12:47</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Governments and Quantitative Easing (QE)</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                The overall money supply is shaped by three distinct institutional mechanisms working alongside one another <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=775s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:12:55</a>:
+              </p>
+              <ul class="space-y-2.5 pl-1">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Governments:</strong> Issue government bonds and collect taxes to fund fiscal operations.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Central Banks:</strong> Manage interbank reserves and issue physical currency.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                  <span><strong class="text-white">Commercial Banks:</strong> Create spendable deposit money through private lending.</span>
+                </li>
+              </ul>
+              <p>
+                Through <strong class="text-sky-300">Quantitative Easing (QE)</strong>, central banks purchase financial assets such as government bonds to influence the quantity and composition of money in the financial system <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=792s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:13:12</a>. Crucially, QE is not a direct cash handout to households, nor does it automatically guarantee an immediate surge in commercial bank lending <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=813s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:13:33</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 10 -->
+          <article id="chapter-10" data-chapter-num="10" data-title="Who Decides?" data-time="00:13:46" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 10</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=826s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:13:46</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Who Decides?</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                The creation and allocation of newly minted money emerge from a continuous, complex interaction among commercial banks, borrowers, financial regulators, and central bank policies <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=826s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:13:46</a>.
+              </p>
+              <p>
+                When credit flows toward productive business investment, it expands real economic capacity; when lending concentrates on existing assets, it primarily bids up asset prices <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=866s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:14:26</a>. While no single authority dictates the entire system, these collective decisions over where credit is directed profoundly shape the trajectory of the economy <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=861s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:14:21</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 11 -->
+          <article id="chapter-11" data-chapter-num="11" data-title="Distinction Between Money and Wealth" data-time="00:14:52" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 11</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=892s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:14:52</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">Distinction Between Money and Wealth</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Creating money is fundamentally different from creating real wealth. Commercial banks can generate deposit balances effortlessly through accounting entries, yet they cannot print physical houses, hospitals, schools, or factories <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=892s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:14:52</a>.
+              </p>
+              <p>
+                <strong class="text-white">Real wealth</strong> is built by human ingenuity, skilled labor, technology, infrastructure, and productive enterprise—while money serves simply as the medium of exchange and coordination system that helps allocate those real resources <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=910s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:15:10</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 12 -->
+          <article id="chapter-12" data-chapter-num="12" data-title="The Role and Risks of Credit" data-time="00:15:25" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 12</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=925s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:15:25</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">The Role and Risks of Credit</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Credit is a double-edged instrument. When deployed prudently, it empowers entrepreneurs to scale businesses, enables families to achieve home ownership, and finances productive investments in the future <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=925s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:15:25</a>.
+              </p>
+              <p>
+                Conversely, reckless credit expansion fuels unsustainable debt burdens, inflates speculative asset bubbles, and leaves the entire economy vulnerable to severe downturns <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=936s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:15:36</a>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Chapter 13 -->
+          <article id="chapter-13" data-chapter-num="13" data-title="The Nature of Modern Banking" data-time="00:15:42" class="chapter-card glass-card rounded-3xl p-6 sm:p-8 lg:p-10 scroll-mt-24 border border-sky-400/25">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 13 • Conclusion</span>
+              <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=942s" target="_blank" rel="noopener noreferrer" class="ts-pill">
+                <span>▶ 00:15:42</span>
+              </a>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5">The Nature of Modern Banking</h2>
+            <div class="prose-reader space-y-4">
+              <p>
+                Ultimately, a modern bank balance is not a claim on a stack of physical gold or paper bills sitting in a vault; it is a <strong class="text-white">financial promise</strong> underpinned by legal regulation, interbank liquidity, accounting discipline, and public trust <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=942s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:15:42</a>.
+              </p>
+              <p>
+                Because the vast majority of money in daily circulation originates from debt, commercial banks wield extraordinary influence over society by deciding where new purchasing power flows <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=960s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:16:00</a>. Those lending choices determine what gets built, what gets purchased, and whether essentials like housing remain affordable—demonstrating that understanding debt is indispensable to understanding money itself <a href="https://www.youtube.com/watch?v=10xNiwST4qo&t=970s" target="_blank" rel="noopener noreferrer" class="ts-pill">00:16:10</a>.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-sky-400/15 bg-slate-950/75 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <p class="text-sm font-semibold text-white">If You Don't Understand DEBT, You Don't Understand MONEY</p>
+        <p class="text-xs text-slate-400 mt-1">
+          Adapted from the educational finance breakdown • Source Video:
+          <a href="https://www.youtube.com/watch?v=10xNiwST4qo" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-2">
+            youtube.com/watch?v=10xNiwST4qo
+          </a>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="https://www.youtube.com/watch?v=10xNiwST4qo" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition">
+          Open Original Video ↗
+        </a>
+        <a href="#top" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-xs sm:text-sm font-semibold transition">
+          <span>↑ Back to Top</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------
+      // 1. Build Table of Contents (Desktop & Mobile) dynamically
+      // -------------------------------------------------------------
+      const chapterArticles = Array.from(document.querySelectorAll('.chapter-card'));
+      const desktopTocList = document.getElementById('desktop-toc-list');
+      const mobileTocList = document.getElementById('mobile-toc-list');
+
+      function buildTocItems(container, isMobile = false) {
+        container.innerHTML = '';
+        chapterArticles.forEach((article) => {
+          const id = article.id;
+          const num = article.dataset.chapterNum;
+          const title = article.dataset.title;
+          const time = article.dataset.time;
+
+          const link = document.createElement('a');
+          link.href = `#${id}`;
+          link.dataset.targetId = id;
+          link.className = 'toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm text-slate-300 hover:text-white hover:bg-slate-800/60';
+          link.innerHTML = `
+            <span class="truncate">
+              <span class="toc-num font-mono text-xs text-sky-400 mr-1.5">${num}.</span>
+              <span>${title}</span>
+            </span>
+            <span class="font-mono text-[11px] text-slate-400 shrink-0">${time.slice(0, 5)}</span>
+          `;
+
+          if (isMobile) {
+            link.addEventListener('click', () => {
+              closeMobileDrawer();
+            });
+          }
+          container.appendChild(link);
+        });
+      }
+
+      buildTocItems(desktopTocList, false);
+      buildTocItems(mobileTocList, true);
+
+      // -------------------------------------------------------------
+      // 2. Mobile TOC Drawer Controls
+      // -------------------------------------------------------------
+      const mobileDrawer = document.getElementById('mobile-toc-drawer');
+      const mobileTocBtn = document.getElementById('mobile-toc-btn');
+      const closeMobileToc = document.getElementById('close-mobile-toc');
+      const mobileBackdrop = document.getElementById('mobile-toc-backdrop');
+
+      function openMobileDrawer() {
+        mobileDrawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileDrawer() {
+        mobileDrawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      mobileTocBtn.addEventListener('click', openMobileDrawer);
+      closeMobileToc.addEventListener('click', closeMobileDrawer);
+      mobileBackdrop.addEventListener('click', closeMobileDrawer);
+
+      // -------------------------------------------------------------
+      // 3. Scroll Progress Bar & Active Chapter Highlighting
+      // -------------------------------------------------------------
+      const progressBar = document.getElementById('scroll-progress');
+      const readPercentBadge = document.getElementById('read-percent-badge');
+
+      function updateScrollState() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+        progressBar.style.width = `${percent}%`;
+        if (readPercentBadge) {
+          readPercentBadge.textContent = `${percent}%`;
+        }
+
+        // Determine active chapter
+        let activeId = chapterArticles[0]?.id;
+        const offsetTrigger = window.innerHeight * 0.28;
+
+        chapterArticles.forEach((article) => {
+          const rect = article.getBoundingClientRect();
+          if (rect.top <= offsetTrigger) {
+            activeId = article.id;
+          }
+        });
+
+        document.querySelectorAll('.toc-link').forEach((link) => {
+          if (link.dataset.targetId === activeId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+
+      // -------------------------------------------------------------
+      // 4. Font Size Switcher (Standard / Large / Extra Large)
+      // -------------------------------------------------------------
+      const fontButtons = document.querySelectorAll('.font-btn');
+      fontButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const scale = btn.dataset.size;
+          document.body.setAttribute('data-font-scale', scale);
+
+          fontButtons.forEach((b) => {
+            b.classList.remove('bg-sky-500/25', 'text-sky-300', 'border', 'border-sky-400/30');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('bg-sky-500/25', 'text-sky-300', 'border', 'border-sky-400/30');
+        });
+      });
+
+      // -------------------------------------------------------------
+      // 5. Instant Keyword Search / Filter
+      // -------------------------------------------------------------
+      const searchInput = document.getElementById('topic-search');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const searchEmpty = document.getElementById('search-empty');
+
+      function filterChapters() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+        let visibleCount = 0;
+
+        chapterArticles.forEach((article) => {
+          const textContent = article.textContent.toLowerCase();
+          const matches = !query || textContent.includes(query);
+          article.classList.toggle('hidden', !matches);
+          if (matches) visibleCount++;
+
+          // Sync TOC visibility
+          const tocItem = desktopTocList.querySelector(`[data-target-id="${article.id}"]`);
+          if (tocItem) {
+            tocItem.classList.toggle('hidden', !matches);
+          }
+        });
+
+        searchEmpty.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      searchInput.addEventListener('input', filterChapters);
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterChapters();
+        searchInput.focus();
+      });
+
+      // -------------------------------------------------------------
+      // 6. Interactive Concept Lab: Tabs, Ledger Simulator, & Allocation
+      // -------------------------------------------------------------
+      const tabBalanceSheet = document.getElementById('tab-balance-sheet');
+      const tabCreditAllocation = document.getElementById('tab-credit-allocation');
+      const panelBalanceSheet = document.getElementById('panel-balance-sheet');
+      const panelCreditAllocation = document.getElementById('panel-credit-allocation');
+
+      function setLabTab(tabName) {
+        if (tabName === 'balance') {
+          panelBalanceSheet.classList.remove('hidden');
+          panelCreditAllocation.classList.add('hidden');
+          tabBalanceSheet.className = 'sim-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/30 transition';
+          tabCreditAllocation.className = 'sim-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition';
+        } else {
+          panelBalanceSheet.classList.add('hidden');
+          panelCreditAllocation.classList.remove('hidden');
+          tabCreditAllocation.className = 'sim-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/30 transition';
+          tabBalanceSheet.className = 'sim-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition';
+        }
+      }
+
+      tabBalanceSheet.addEventListener('click', () => setLabTab('balance'));
+      tabCreditAllocation.addEventListener('click', () => setLabTab('allocation'));
+
+      // Balance Sheet Simulator Logic
+      const principalSlider = document.getElementById('sim-principal');
+      const interestSlider = document.getElementById('sim-interest-rate');
+      const principalLabel = document.getElementById('sim-principal-label');
+      const interestLabel = document.getElementById('sim-interest-label');
+      const stageButtons = document.querySelectorAll('.stage-btn');
+
+      const assetTotalEl = document.getElementById('ledger-asset-total');
+      const liabTotalEl = document.getElementById('ledger-liab-total');
+      const assetDetailEl = document.getElementById('ledger-asset-detail');
+      const liabDetailEl = document.getElementById('ledger-liab-detail');
+      const ledgerExplanationEl = document.getElementById('ledger-explanation');
+
+      let currentStage = 'approved';
+
+      function formatCurrency(num) {
+        return '$' + Math.round(num).toLocaleString('en-US');
+      }
+
+      function renderSimulator() {
+        const principal = Number(principalSlider.value);
+        const rate = Number(interestSlider.value);
+        const interestAmt = principal * (rate / 100);
+
+        principalLabel.textContent = formatCurrency(principal);
+        interestLabel.textContent = `${formatCurrency(interestAmt)} (${rate.toFixed(1)}%)`;
+
+        // Update active button style
+        stageButtons.forEach((btn) => {
+          if (btn.dataset.stage === currentStage) {
+            btn.className = 'stage-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/50 shadow-md shadow-sky-500/10 transition';
+          } else {
+            btn.className = 'stage-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-sky-400/50 transition';
+          }
+        });
+
+        if (currentStage === 'before') {
+          assetTotalEl.textContent = '$0';
+          liabTotalEl.textContent = '$0';
+          assetDetailEl.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 text-xs sm:text-sm">
+              No loan contract exists yet. The bank does not need to move physical vault cash first.
+            </div>`;
+          liabDetailEl.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 text-xs sm:text-sm">
+              Borrower's new deposit balance: $0.
+            </div>`;
+          ledgerExplanationEl.innerHTML = `
+            <strong class="text-slate-200">Initial State ($0 New Money):</strong> Before loan approval, neither the loan asset nor the spendable deposit liability exists on the commercial bank's balance sheet.`;
+        } else if (currentStage === 'approved') {
+          assetTotalEl.textContent = formatCurrency(principal);
+          liabTotalEl.textContent = formatCurrency(principal);
+          assetDetailEl.innerHTML = `
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25">
+              <span>Borrower's Loan Contract (Promise to Repay)</span>
+              <span class="font-mono font-semibold text-sky-300">+${formatCurrency(principal)}</span>
+            </div>`;
+          liabDetailEl.innerHTML = `
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+              <span>New Deposit Account (Spendable Money)</span>
+              <span class="font-mono font-semibold text-emerald-300">+${formatCurrency(principal)}</span>
+            </div>`;
+          ledgerExplanationEl.innerHTML = `
+            <strong class="text-sky-300">Money Supply Expanded (+${formatCurrency(principal)}):</strong> Through double-entry bookkeeping, the bank simultaneously books a ${formatCurrency(principal)} loan asset and creates ${formatCurrency(principal)} in brand-new commercial bank deposit money.`;
+        } else if (currentStage === 'repaid') {
+          assetTotalEl.textContent = formatCurrency(interestAmt);
+          liabTotalEl.textContent = formatCurrency(interestAmt);
+          assetDetailEl.innerHTML = `
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400">
+              <span>Loan Principal Extinguished</span>
+              <span class="font-mono">$0</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25">
+              <span>Cash / Reserves Received from Interest</span>
+              <span class="font-mono font-semibold text-amber-300">+${formatCurrency(interestAmt)}</span>
+            </div>`;
+          liabDetailEl.innerHTML = `
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-rose-500/10 border border-rose-400/25">
+              <span>Principal Deposit Money Destroyed</span>
+              <span class="font-mono font-semibold text-rose-300">-${formatCurrency(principal)}</span>
+            </div>
+            <div class="flex justify-between items-center p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25">
+              <span>Bank Interest Revenue (Expenses, Taxes, Profit)</span>
+              <span class="font-mono font-semibold text-amber-300">+${formatCurrency(interestAmt)}</span>
+            </div>`;
+          ledgerExplanationEl.innerHTML = `
+            <strong class="text-amber-300">Principal Destroyed (${formatCurrency(principal)}) • Interest Retained (${formatCurrency(interestAmt)}):</strong> Repaying the principal extinguishes the deposit money created earlier, contracting the money supply. Meanwhile, the ${formatCurrency(interestAmt)} interest payment becomes bank revenue.`;
+        }
+      }
+
+      principalSlider.addEventListener('input', renderSimulator);
+      interestSlider.addEventListener('input', renderSimulator);
+      stageButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentStage = btn.dataset.stage;
+          renderSimulator();
+        });
+      });
+      renderSimulator();
+
+      // Credit Allocation Comparison Logic
+      const btnBusiness = document.getElementById('alloc-btn-business');
+      const btnHousing = document.getElementById('alloc-btn-housing');
+      const outcomeBox = document.getElementById('alloc-outcome-box');
+      const allocTitle = document.getElementById('alloc-title');
+      const allocTag = document.getElementById('alloc-tag');
+      const allocDesc = document.getElementById('alloc-desc');
+      const metricOutput = document.getElementById('metric-output');
+      const metricInflation = document.getElementById('metric-inflation');
+      const metricDebt = document.getElementById('metric-debt');
+
+      btnBusiness.addEventListener('click', () => {
+        btnBusiness.className = 'alloc-card text-left rounded-2xl p-5 bg-emerald-950/30 border-2 border-emerald-400/50 transition';
+        btnHousing.className = 'alloc-card text-left rounded-2xl p-5 bg-slate-950/60 border border-slate-700/80 hover:border-amber-400/40 transition';
+        outcomeBox.className = 'rounded-2xl bg-slate-950/75 border border-emerald-400/30 p-5 space-y-3';
+        allocTitle.className = 'text-base sm:text-lg font-bold text-emerald-300';
+        allocTitle.textContent = 'Outcome: Expands Economic Capacity & Real Wealth';
+        allocTag.className = 'text-xs font-mono px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-200';
+        allocTag.textContent = 'GDP & Output Growth';
+        allocDesc.textContent = 'When banks extend credit to businesses for new equipment, infrastructure, and innovation, the newly created deposit money is matched by new goods and services. Productivity rises without simply inflating existing asset prices.';
+        metricOutput.className = 'text-sm sm:text-base font-bold text-emerald-300 mt-0.5';
+        metricOutput.textContent = 'High ↑';
+        metricInflation.className = 'text-sm sm:text-base font-bold text-sky-300 mt-0.5';
+        metricInflation.textContent = 'Low / Balanced';
+        metricDebt.className = 'text-sm sm:text-base font-bold text-emerald-300 mt-0.5';
+        metricDebt.textContent = 'Self-Funding';
+      });
+
+      btnHousing.addEventListener('click', () => {
+        btnHousing.className = 'alloc-card text-left rounded-2xl p-5 bg-amber-950/25 border-2 border-amber-400/50 transition';
+        btnBusiness.className = 'alloc-card text-left rounded-2xl p-5 bg-slate-950/60 border border-slate-700/80 hover:border-emerald-400/40 transition';
+        outcomeBox.className = 'rounded-2xl bg-slate-950/75 border border-amber-400/30 p-5 space-y-3';
+        allocTitle.className = 'text-base sm:text-lg font-bold text-amber-300';
+        allocTitle.textContent = 'Outcome: Drives Up Existing Asset & Property Prices';
+        allocTag.className = 'text-xs font-mono px-3 py-1 rounded-full bg-amber-400/15 text-amber-200';
+        allocTag.textContent = 'Asset Price Inflation';
+        allocDesc.textContent = 'When newly created bank deposits flow primarily into mortgages for pre-existing housing where supply is static, buyers bid against one another—driving up property prices and household debt ratios without adding new productive capacity.';
+        metricOutput.className = 'text-sm sm:text-base font-bold text-slate-300 mt-0.5';
+        metricOutput.textContent = 'Unchanged';
+        metricInflation.className = 'text-sm sm:text-base font-bold text-amber-300 mt-0.5';
+        metricInflation.textContent = 'High ↑↑';
+        metricDebt.className = 'text-sm sm:text-base font-bold text-rose-300 mt-0.5';
+        metricDebt.textContent = 'Rate-Sensitive';
+      });
+    });
+  </script>
+</body>
+</html>
